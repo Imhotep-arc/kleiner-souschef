@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pixel-Küche</title>
+  <meta name="theme-color" content="#6b3f1d">
+  <meta name="description" content="Deine Küche als Pixel-Art: Vorrat, Ablaufdaten, Rezepte und Einkaufsliste.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="title">Pixel-Küche</h1>
+    <div class="top-actions">
+      <button class="exp-btn" id="btn-exp" hidden aria-label="Bald ablaufende Lebensmittel" aria-expanded="false">⏰ <span id="exp-count"></span> <span class="caret"></span></button>
+      <button class="icon-btn" id="btn-settings" aria-label="Einstellungen"></button>
+    </div>
+  </header>
+  <div class="exp-dropdown" id="exp-dropdown" hidden></div>
+
+  <main id="main">
+    <section class="view" id="view-kitchen"></section>
+    <section class="view" id="view-list" hidden></section>
+    <section class="view" id="view-recipes" hidden></section>
+    <section class="view" id="view-shopping" hidden></section>
+  </main>
+
+  <nav class="bottomnav" id="nav">
+    <button data-view="kitchen" class="active"><span class="nav-ico" data-ico="i_fridge"></span><span>Küche</span></button>
+    <button data-view="list"><span class="nav-ico" data-ico="i_list"></span><span>Liste</span></button>
+    <div class="nav-add-wrap"><button class="nav-add" id="fab" aria-label="Hinzufügen">+</button></div>
+    <button data-view="recipes"><span class="nav-ico" data-ico="i_book"></span><span>Rezepte</span></button>
+    <button data-view="shopping"><span class="nav-ico" data-ico="i_cart"></span><span>Einkauf</span><span class="nav-badge" id="shop-badge" hidden></span></button>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 id="sheet-title"></h2>
+        <button class="icon-btn" id="sheet-close" aria-label="Schließen">X</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="scanner" id="scanner" hidden>
+    <video id="scan-video" playsinline muted></video>
+    <div class="scan-frame"></div>
+    <div class="scan-ui">
+      <p id="scan-status">Kamera wird gestartet …</p>
+      <form id="scan-manual" class="row">
+        <input id="scan-code" inputmode="numeric" placeholder="oder Barcode-Nummer eintippen">
+        <button class="btn" type="submit">OK</button>
+      </form>
+      <button class="btn btn-ghost" id="scan-close" type="button">Abbrechen</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

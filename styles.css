@@ -1,0 +1,361 @@
+/* Pixel-Küche – warm & gemütlich, Pixel-Art-Stil (Terrakotta, Salbei, Creme) */
+:root {
+  --ink: #3b2a20;
+  --ink-soft: #6e5646;
+  --cream: #fff8ea;
+  --paper: #fbf0dc;
+  --tile: #f6e8cf;
+  --tile-line: #ead6b4;
+  --terra: #c8643b;
+  --terra-d: #a44e2c;
+  --terra-l: #e9a07c;
+  --sage: #8fae86;
+  --sage-d: #6d8f66;
+  --sage-l: #c9dbc0;
+  --mustard: #e8b04a;
+  --red: #d9573b;
+  --yellow: #f2c14e;
+  --green: #6a9a3c;
+  --bw: 2px;            /* Randstärke */
+  --sh: 3px;            /* harter Pixel-Schatten */
+  --top-h: 52px;
+  --nav-h: 60px;
+  --app-w: 440px;        /* App immer im Handyformat */
+  --font: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: #e4cfa8; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--tile);
+  background-image:
+    linear-gradient(var(--tile-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--tile-line) 2px, transparent 2px);
+  background-size: 26px 26px;
+  min-height: 100dvh;
+  max-width: var(--app-w); margin: 0 auto; position: relative;
+  box-shadow: 0 0 0 var(--bw) var(--ink);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+button, input, select, textarea { font-family: inherit; font-size: 16px; color: inherit; }
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: calc(var(--top-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 10px 0 12px;
+  background: var(--terra); border-bottom: var(--bw) solid var(--ink); color: var(--cream);
+}
+.topbar h1 { margin: 0; font-size: 21px; letter-spacing: .5px; white-space: nowrap; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  background: var(--cream); border: var(--bw) solid var(--ink);
+  width: 36px; height: 36px; font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.exp-btn {
+  height: 36px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--yellow); border: var(--bw) solid var(--ink);
+  font-weight: 700; font-size: 15px; cursor: pointer;
+}
+.exp-btn.has-expired { background: #f6a48c; }
+.exp-btn.open .caret { transform: rotate(180deg); }
+.caret { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--ink); display: inline-block; }
+.exp-dropdown {
+  position: fixed; z-index: 45; top: calc(var(--top-h) + env(safe-area-inset-top)); right: max(8px, calc(50% - var(--app-w) / 2 + 8px)); left: max(8px, calc(50% - var(--app-w) / 2 + 8px));
+  background: var(--paper); border: var(--bw) solid var(--ink); border-top: 0;
+  padding: 8px; max-height: 70dvh; overflow-y: auto;
+  animation: drop .15s steps(4);
+}
+@keyframes drop { from { transform: translateY(-12px); opacity: .3; } }
+.exp-dropdown h3 { margin: 2px 2px 8px; font-size: 15px; }
+.exp-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer;
+  background: var(--cream); border: var(--bw) solid var(--ink); padding: 5px 8px; margin-bottom: 5px; font-size: 14px; font-weight: 600;
+}
+.exp-row .sp { width: 26px; display: flex; justify-content: center; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 8px; }
+
+/* ---------- Generic UI ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--mustard); color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  padding: 8px 14px; font-weight: 600; cursor: pointer; text-decoration: none; margin-bottom: 3px;
+}
+.btn:active { transform: translateY(2px); }
+.btn-ghost { background: var(--cream); }
+.btn-green { background: var(--sage); }
+.btn-red { background: var(--red); color: var(--cream); }
+.btn-small { padding: 4px 10px; font-size: 14px; }
+.btn-block { width: 100%; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { min-width: 0; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--ink-soft); }
+.small { font-size: 13px; }
+
+input, select, textarea {
+  width: 100%; background: var(--cream); border: var(--bw) solid var(--ink);
+  padding: 8px; border-radius: 0; outline: none;
+}
+input:focus, select:focus, textarea:focus { background: #fffdf5; box-shadow: inset 0 0 0 2px var(--mustard); }
+textarea { min-height: 90px; resize: vertical; }
+label.field { display: block; margin-bottom: 10px; font-weight: 600; font-size: 14px; }
+label.field > span, div.field > span { display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; }
+.hint { font-weight: 400; font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+
+.panel { background: var(--cream); border: var(--bw) solid var(--ink); padding: 12px; margin-bottom: 12px; }
+.plaque {
+  display: inline-block; background: var(--terra); color: var(--cream);
+  border: var(--bw) solid var(--ink);
+  padding: 2px 9px; font-weight: 700; font-size: 15px; margin: 0 0 10px;
+}
+.count { background: var(--ink); color: var(--cream); padding: 0 5px; margin-left: 5px; font-size: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { background: var(--cream); border: var(--bw) solid var(--ink); padding: 4px 10px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.chip.active { background: var(--mustard); }
+.empty { text-align: center; padding: 18px 8px; color: var(--ink-soft); }
+
+.badge-exp { font-size: 12px; font-weight: 700; border: var(--bw) solid var(--ink); padding: 1px 5px; white-space: nowrap; }
+.badge-exp.expired { background: var(--red); color: var(--cream); }
+.badge-exp.soon { background: var(--yellow); }
+.badge-exp.ok { background: var(--sage-l); }
+.badge-exp.none { background: #e6dccb; }
+
+/* ---------- Kitchen stage (Vollbild) ---------- */
+#view-kitchen { margin: -8px; }
+.stage {
+  position: relative; overflow: hidden;
+  height: calc(100dvh - var(--top-h) - env(safe-area-inset-top) - var(--nav-h) - env(safe-area-inset-bottom));
+  min-height: 440px;
+}
+.rooms {
+  position: absolute; inset: 34px 8px 8px 8px;
+  display: grid; grid-template-columns: 1fr; grid-template-rows: 1.15fr 1fr; gap: 8px;
+}
+.room { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.room-label { align-self: flex-start; font-weight: 700; font-size: 13px; background: var(--cream); border: var(--bw) solid var(--ink); border-bottom: 0; padding: 1px 7px; }
+.room-label .count { font-size: 11px; }
+
+/* Objekte (Lebensmittel) */
+.obj {
+  --w: 68px;
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  background: none; border: 0; padding: 2px 1px 0; cursor: pointer; width: var(--w); flex: 0 0 auto;
+}
+.obj .sprite { display: block; }
+.obj:active .sprite { transform: translateY(-2px); }
+.obj-name {
+  display: block; max-width: calc(var(--w) - 2px); margin-top: 2px; font-size: 11px; line-height: 1.15; font-weight: 600;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  text-align: center; overflow-wrap: break-word; hyphens: manual; color: var(--ink);
+  background: rgba(255,248,234,.85); padding: 0 2px;
+}
+.obj .flag {
+  position: absolute; top: -1px; right: 2px; min-width: 13px; height: 13px; padding: 0 2px;
+  font-size: 9px; font-weight: 700; line-height: 10px; text-align: center;
+  border: 1.5px solid var(--ink); background: var(--yellow);
+}
+.obj .flag.expired { background: var(--red); color: var(--cream); animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+/* Fächer: Lebensmittel stehen unten auf dem Brett und stapeln sich nach oben */
+.shelf { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.shelf > .shelf-items, .fridge-drawer > .shelf-items, .door-rack > .shelf-items { margin-top: auto; }
+.shelf-items { display: flex; flex-wrap: wrap-reverse; align-content: flex-start; align-items: flex-end; gap: 4px 0; padding: 14px 3px 2px; }
+.shelf-empty { font-size: 11px; color: rgba(59,42,32,.4); padding: 0 4px 4px; }
+.shelf-label { position: absolute; right: 4px; top: 2px; font-size: 9px; font-weight: 700; opacity: .45; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Kühlschrank */
+.fridge-wrap { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; padding-right: 26px; }
+.fridge {
+  flex: 1; min-width: 0; display: flex; background: #ebe7df;
+  border: var(--bw) solid var(--ink); padding: 5px;
+}
+.fridge-inside {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative;
+  background: linear-gradient(180deg, #fffce6 0%, #f4f7f2 55%, #e6eeec 100%);
+  border: var(--bw) solid var(--ink); padding-top: 6px;
+}
+.fridge-lamp { position: absolute; top: 0; left: 50%; width: 34px; height: 5px; margin-left: -17px; background: #fff7a8; border: var(--bw) solid var(--ink); border-top: 0; box-shadow: 0 5px 16px 5px rgba(255,240,150,.55); z-index: 1; }
+.fridge-inside .shelf { border-bottom: 4px solid #b9dfe9; margin-bottom: 3px; }
+.fridge-drawer {
+  flex: 1 1 auto; min-height: 0; position: relative; margin: 3px 4px 4px; border: var(--bw) solid var(--ink);
+  background: linear-gradient(180deg, rgba(170,215,150,.35), rgba(120,175,100,.45));
+  overflow-y: auto; display: flex; flex-direction: column;
+}
+.fridge-drawer::before { content: ""; position: absolute; left: 35%; right: 35%; top: 3px; height: 3px; background: var(--ink); opacity: .5; }
+/* Kühlschranktür: Schublade, die von rechts hereinfährt */
+.door-drawer {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 58%; z-index: 6;
+  transform: translateX(100%); transition: transform .22s steps(6);
+}
+.door-drawer.open { transform: translateX(0); }
+.door-panel {
+  height: 100%; display: flex; flex-direction: column; gap: 5px;
+  background: #f2eee6; border: var(--bw) solid var(--ink); padding: 6px;
+}
+.door-handle {
+  position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  background: #b9dfe9; color: var(--ink);
+  border: var(--bw) solid var(--ink); border-right: 0; padding: 10px 0; width: 26px;
+  font-weight: 700; font-size: 13px; cursor: grab; touch-action: none; user-select: none;
+}
+.door-handle .vlabel { writing-mode: vertical-rl; letter-spacing: 1px; }
+.door-handle .count { margin: 0; padding: 0 4px; font-size: 11px; }
+.door-handle .caret { border-top-color: var(--ink); transform: rotate(90deg); }
+.door-drawer.open .door-handle .caret { transform: rotate(-90deg); }
+.drawer-backdrop { position: absolute; inset: 0; z-index: 5; background: rgba(59,42,32,.25); }
+.door-rack { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; border: var(--bw) solid var(--ink); border-top: 0; background: rgba(185,223,233,.45); }
+.door-rack .shelf-items { justify-content: center; padding-top: 4px; }
+
+/* Vorratskammer (lackierter Schrank, Salbei) */
+.pantry {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0;
+  background: var(--sage); border: var(--bw) solid var(--ink); padding: 5px;
+}
+.pantry-inner { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--paper); border: var(--bw) solid var(--ink); }
+.pantry-inner .shelf { border-bottom: var(--bw) solid var(--ink); margin-bottom: 3px; background: linear-gradient(180deg, transparent 70%, rgba(143,174,134,.12)); }
+.pantry-inner .shelf:last-child { border-bottom: 0; box-shadow: none; margin-bottom: 0; }
+
+/* Gewürz-Schublade (von oben herunterziehen) */
+.spice-drawer {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 10;
+  transform: translateY(-100%); transition: transform .22s steps(6);
+}
+.spice-drawer.open { transform: translateY(0); }
+.spice-panel {
+  background: var(--paper); border-bottom: var(--bw) solid var(--ink);
+  padding: 8px 10px 4px; max-height: 62vh; overflow-y: auto;
+}
+.spice-panel h3 { margin: 0 0 4px; font-size: 14px; }
+.spice-row .shelf-items { flex-wrap: wrap; padding-top: 4px; min-height: 52px; }
+.spice-rail { height: 5px; background: var(--terra); border: var(--bw) solid var(--ink); margin: 0 0 8px; }
+.spice-handle {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  background: var(--terra); color: var(--cream); border: var(--bw) solid var(--ink); border-top: 0; padding: 4px 12px 5px; font-weight: 700; font-size: 13px;
+  cursor: grab; touch-action: none; user-select: none;
+}
+.spice-handle .caret { border-top-color: var(--cream); }
+.spice-drawer.open .spice-handle .caret { transform: rotate(180deg); }
+.spice-backdrop { position: absolute; inset: 0; z-index: 9; background: rgba(59,42,32,.25); }
+
+.empty-hint {
+  position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(300px, 86%);
+  background: var(--cream); border: var(--bw) solid var(--ink); padding: 12px; text-align: center;
+}
+.empty-hint p { margin: 0 0 10px; }
+
+
+/* ---------- List view ---------- */
+.searchbar { margin-bottom: 10px; }
+.group-title { font-weight: 700; margin: 14px 0 6px; display: flex; align-items: center; gap: 8px; }
+.group-title .swatch { width: 12px; height: 12px; border: var(--bw) solid var(--ink); display: inline-block; }
+.list-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  background: var(--cream); border: var(--bw) solid var(--ink); padding: 6px 10px; margin-bottom: 5px; cursor: pointer;
+}
+.list-row .sprite-box { width: 36px; display: flex; justify-content: center; }
+.list-row .info { flex: 1; min-width: 0; }
+.list-row .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-row .meta { font-size: 13px; color: var(--ink-soft); }
+
+/* ---------- Recipes ---------- */
+.recipe-card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  background: var(--cream); border: var(--bw) solid var(--ink);
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.recipe-card h4 { margin: 0 0 4px; font-size: 18px; }
+.recipe-card .sprites { display: flex; gap: 2px; flex-wrap: wrap; margin: 6px 0; align-items: flex-end; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 6px; border: var(--bw) solid var(--ink); margin: 2px 4px 2px 0; }
+.tag-se { background: #f7d6d0; }
+.tag-own { background: var(--sage-l); }
+.tag-use { background: var(--yellow); }
+.tag-miss { background: #f3c1b3; }
+.tag-ok { background: #b8dc8f; }
+.ing-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.ing-list li { display: flex; gap: 8px; padding: 5px 0; border-bottom: 2px dashed rgba(59,42,32,.18); }
+.ing-list .st { width: 22px; text-align: center; font-weight: 700; }
+.ing-list .st.ok { color: var(--green); } .ing-list .st.miss { color: var(--red); } .ing-list .st.part { color: var(--terra); }
+.steps { white-space: pre-wrap; line-height: 1.45; background: var(--cream); border: var(--bw) solid var(--ink); padding: 10px; }
+.ing-edit-row { display: grid; grid-template-columns: 64px 84px 1fr 36px; gap: 6px; margin-bottom: 6px; }
+.ing-edit-row input, .ing-edit-row select { padding: 6px; }
+.ing-edit-row .icon-btn { width: 36px; height: 36px; box-shadow: none; }
+
+/* ---------- Shopping ---------- */
+.shop-row { display: flex; align-items: center; gap: 10px; background: var(--cream); border: var(--bw) solid var(--ink); padding: 8px 10px; margin-bottom: 5px; }
+.shop-row.done .name { text-decoration: line-through; color: var(--ink-soft); }
+.checkbox {
+  width: 26px; height: 26px; border: var(--bw) solid var(--ink); background: var(--cream); flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; padding: 0;
+}
+.shop-row.done .checkbox { background: var(--sage); }
+.shop-row .name { flex: 1; font-weight: 600; }
+.shop-row .del { background: none; border: 0; font-size: 16px; font-weight: 700; cursor: pointer; padding: 0 4px; }
+
+/* ---------- FAB & Nav ---------- */
+.nav-add-wrap { flex: 0 0 64px; display: flex; align-items: center; justify-content: center; }
+.bottomnav .nav-add {
+  flex: 0 0 auto; color: var(--ink);
+  width: 50px; height: 50px; margin-top: -18px; font-size: 30px; font-weight: 700; line-height: 1; padding: 0 0 3px;
+  background: var(--mustard); border: var(--bw) solid var(--ink); cursor: pointer;
+}
+.bottomnav .nav-add:active { transform: translate(2px, 2px); }
+.bottomnav {
+  position: fixed; left: 50%; bottom: 0; z-index: 30; width: min(100%, var(--app-w)); transform: translateX(-50%);
+  display: flex; background: var(--cream); border-top: var(--bw) solid var(--ink);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottomnav button {
+  flex: 1; height: var(--nav-h); background: none; border: 0; color: var(--ink); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 12px; font-weight: 600; position: relative;
+}
+.bottomnav button.active { background: #f6dcc9; box-shadow: inset 0 3px 0 var(--terra); }
+.nav-badge { position: absolute; top: 6px; right: calc(50% - 24px); background: var(--red); color: var(--cream); border: var(--bw) solid var(--ink); font-size: 10px; padding: 0 3px; }
+
+/* ---------- Sheet ---------- */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(43,30,22,.5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet {
+  width: 100%; max-width: var(--app-w); max-height: 92dvh; display: flex; flex-direction: column;
+  background: var(--paper); border: var(--bw) solid var(--ink); border-bottom: 0;
+  animation: up .15s steps(4);
+}
+@keyframes up { from { transform: translateY(40px); } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 12px; background: var(--terra); border-bottom: var(--bw) solid var(--ink); color: var(--cream); }
+.sheet-head h2 { margin: 0; font-size: 19px; }
+.sheet-head .icon-btn { color: var(--ink); }
+.sheet-body { overflow-y: auto; padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.form-grid .full { grid-column: 1 / -1; }
+.preview-box { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 8px; background: var(--cream); border: var(--bw) solid var(--ink); }
+.preview-box .sprite-wrap { width: 56px; height: 56px; display: flex; align-items: flex-end; justify-content: center; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.actions .btn { flex: 1; }
+
+/* ---------- Scanner ---------- */
+.scanner { position: fixed; inset: 0; max-width: var(--app-w); margin: 0 auto; z-index: 80; background: #000; display: flex; flex-direction: column; }
+.scanner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scan-frame { position: absolute; left: 10%; right: 10%; top: 30%; height: 22%; border: 3px dashed var(--mustard); box-shadow: 0 0 0 9999px rgba(0,0,0,.45); }
+.scan-ui { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--paper); border-top: var(--bw) solid var(--ink); }
+.scan-ui p { margin: 0 0 10px; font-weight: 600; }
+.scan-ui .btn-ghost { width: 100%; margin-top: 10px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + 84px); z-index: 90;
+  background: var(--ink); color: var(--cream); padding: 9px 14px; border: var(--bw) solid var(--mustard); max-width: 90vw;
+  font-weight: 600; text-align: center;
+}
